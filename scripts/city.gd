@@ -111,8 +111,8 @@ func _build_roads() -> void:
 			var kind := "straight"
 			if on_i and on_j:
 				kind = "crossroad"
-			elif on_j:
-				# route orientée le long de X
+			elif on_i:
+				# route orientée le long de Z
 				basis = Basis(Vector3.UP, PI * 0.5)
 			groups[kind]["items"].append(Transform3D(basis, to_world(i, j)))
 	for kind in groups:
