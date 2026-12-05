@@ -2,16 +2,12 @@ extends Node3D
 ## Neon Bay : point d'entrée. Ambiance coucher de soleil, ville côtière, joueur armé,
 ## voiture, piétons, gang de la plage, ramassables, HUD, missions et réglages de qualité.
 
-const CHAR_MODELS := ["character-female-a","character-female-b","character-female-c","character-female-d",
-	"character-female-e","character-female-f","character-male-b","character-male-d",
-	"character-male-e","character-male-f"]
-const GANG_MODELS := ["character-male-b", "character-male-d", "character-male-f", "character-female-e"]
 const MISSION_TIME := 90.0
 ## Paliers de qualité. "Bas" vise un téléphone d'entrée de gamme (ex. Moto G7 Power / Adreno 506) à 30 FPS.
 const QUALITY := [
-	{"name": "Bas", "scale": 0.75, "shadows": false, "shadow_dist": 0.0, "shadow_size": 1024, "msaa": Viewport.MSAA_DISABLED, "glow": false, "fps": 30, "peds": 14, "far": 260.0},
-	{"name": "Moyen", "scale": 0.85, "shadows": true, "shadow_dist": 50.0, "shadow_size": 1024, "msaa": Viewport.MSAA_DISABLED, "glow": true, "fps": 60, "peds": 24, "far": 400.0},
-	{"name": "Haut", "scale": 1.0, "shadows": true, "shadow_dist": 80.0, "shadow_size": 2048, "msaa": Viewport.MSAA_2X, "glow": true, "fps": 60, "peds": 30, "far": 600.0},
+	{"name": "Bas", "scale": 0.75, "shadows": false, "shadow_dist": 0.0, "shadow_size": 1024, "msaa": Viewport.MSAA_DISABLED, "glow": false, "fps": 30, "peds": 10, "far": 260.0},
+	{"name": "Moyen", "scale": 0.85, "shadows": true, "shadow_dist": 50.0, "shadow_size": 1024, "msaa": Viewport.MSAA_DISABLED, "glow": true, "fps": 60, "peds": 18, "far": 400.0},
+	{"name": "Haut", "scale": 1.0, "shadows": true, "shadow_dist": 80.0, "shadow_size": 2048, "msaa": Viewport.MSAA_2X, "glow": true, "fps": 60, "peds": 26, "far": 600.0},
 ]
 
 @onready var city: Node3D = $City
@@ -187,7 +183,8 @@ func _spawn_pedestrians(count: int) -> void:
 		var loop := [paths[block * 4][0], paths[block * 4 + 1][0], paths[block * 4 + 2][0], paths[block * 4 + 3][0]]
 		var p := preload("res://scripts/pedestrian.gd").new()
 		add_child(p)
-		p.setup("res://assets/mini-characters/%s.glb" % CHAR_MODELS[rng.randi() % CHAR_MODELS.size()], loop, rng.randi() % 4, rng)
+		var pool: Array = People.MEN + People.WOMEN
+		p.setup(People.path(pool[rng.randi() % pool.size()]), loop, rng.randi() % 4, rng)
 		p.died.connect(_on_npc_died)
 
 func _spawn_gang() -> void:
@@ -195,7 +192,7 @@ func _spawn_gang() -> void:
 	for k in city.gang_spots.size():
 		var g := preload("res://scripts/gang.gd").new()
 		add_child(g)
-		g.setup("res://assets/mini-characters/%s.glb" % GANG_MODELS[k % GANG_MODELS.size()], city.gang_spots[k], k % 2 == 0, player)
+		g.setup(People.path(People.GANG[k % People.GANG.size()]), city.gang_spots[k], k % 2 == 0, player)
 		g.died.connect(_on_npc_died)
 		gang_left += 1
 

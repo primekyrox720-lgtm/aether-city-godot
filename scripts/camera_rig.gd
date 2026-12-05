@@ -28,8 +28,8 @@ func _process(delta: float) -> void:
 	var rs := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
 	if rs.length() > 0.2:
 		add_look(rs * 600.0 * delta)
-	var height := 1.5
-	var length := 5.0
+	var height := 1.55
+	var length := 3.8
 	if driving:
 		height = 1.6
 		length = 9.0

@@ -13,8 +13,6 @@ var player: Node3D
 var model: Node3D
 var anim: AnimationPlayer
 var gun: Node3D
-var _skel: Skeleton3D
-var _hand_bone := -1
 ## pistolet dans la main droite (repère de l'os du bras), canon vers l'avant
 var _cooldown := 0.0
 var _lock := 0.0
@@ -33,8 +31,8 @@ func setup(model_path: String, spot: Vector3, is_armed: bool, target: Node3D) ->
 	var cap := CapsuleShape3D.new(); cap.radius = 0.35; cap.height = 1.75
 	cs.shape = cap; cs.position.y = 0.875
 	add_child(cs)
-	model = (load(model_path) as PackedScene).instantiate()
-	model.scale = Vector3.ONE * 2.6
+	model = People.spawn(model_path)
+	model.scale = Vector3.ONE * 0.92
 	model.rotation.y = randf() * TAU
 	add_child(model)
 	anim = model.get_node_or_null("AnimationPlayer")
@@ -46,27 +44,9 @@ func setup(model_path: String, spot: Vector3, is_armed: bool, target: Node3D) ->
 		anim.seek(randf(), true)
 	if armed:
 		_attach_gun()
-	# bandana rouge = signe du gang
-	var band := MeshInstance3D.new()
-	var bm := CylinderMesh.new(); bm.top_radius = 0.27; bm.bottom_radius = 0.28; bm.height = 0.1; bm.radial_segments = 10
-	var m := StandardMaterial3D.new(); m.albedo_color = Color(0.85, 0.05, 0.1)
-	bm.material = m
-	band.mesh = bm
-	band.position = Vector3(0, 1.62, 0)
-	add_child(band)
 
 func _attach_gun() -> void:
-	var skel: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0] if model.find_children("*", "Skeleton3D", true, false).size() > 0 else null
-	if skel == null:
-		return
-	_skel = skel
-	_hand_bone = skel.find_bone("arm-right")
-	gun = (load("res://assets/weapons/pistol.glb") as PackedScene).instantiate()
-	# posé dans l'espace du modèle, au bout de la main droite tendue (pose « holding-right »)
-	gun.scale = Vector3.ONE * 0.26
-	gun.rotation = Vector3(0, PI, 0)
-	gun.position = Vector3(-0.10, 0.29, 0.33)
-	model.add_child(gun)
+	gun = People.attach_gun(model)
 
 func take_damage(amount: float, _from: Vector3, by: Node = null) -> void:
 	if not alive:

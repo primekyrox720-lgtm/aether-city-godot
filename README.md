@@ -2,7 +2,7 @@
 
 Ville côtière originale, ambiance Floride années 80 : plage, palmiers, façades pastel, néons et coucher de soleil, avec action à la troisième personne. Tous les noms, lieux et personnages sont originaux.
 
-Godot 4.7.2 stable · rendu Mobile (Vulkan) · physique Jolt · assets CC0 (Kenney, Poly Haven).
+Godot 4.7.2 stable · rendu Mobile (Vulkan) · physique Jolt · assets CC0 (Quaternius, Kenney, Poly Haven).
 Cible : téléphones d'entrée de gamme (ex. Moto G7 Power, Adreno 506) à 30 FPS en qualité Basse/Moyenne.
 
 ## Lancer
@@ -20,6 +20,7 @@ Cible : téléphones d'entrée de gamme (ex. Moto G7 Power, Adreno 506) à 30 FP
 ## Contenu
 - `scripts/city.gd` : ville générée (Ocean Drive, plage, océan animé, palmiers, néons, bateaux), MultiMesh, LOD, collisions simplifiées.
 - `scripts/ocean.gdshader` : océan mobile à vagues et reflets procéduraux.
+- `scripts/people.gd` : personnages réalistes low-poly (Quaternius Ultimate Modular, CC0) fusionnés en une seule surface chacun, animations partagées (marche, course, tir, coups, mort), pistolet tenu dans la main.
 - `scripts/player.gd`, `scripts/gang.gd`, `scripts/pedestrian.gd` : joueur, IA de gang, piétons.
 - `scripts/fx.gd` : traînées de balles et étincelles peu coûteuses.
 - `scripts/game.gd` : ambiance, missions, HUD, 3 paliers de qualité.

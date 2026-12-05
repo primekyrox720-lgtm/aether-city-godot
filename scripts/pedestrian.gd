@@ -24,8 +24,8 @@ func setup(model_path: String, path_points: Array, start_index: int, rng: Random
 	position = points[start_index]
 	base_speed = rng.randf_range(1.0, 1.6)
 	speed = base_speed
-	model = (load(model_path) as PackedScene).instantiate()
-	model.scale = Vector3.ONE * 2.5
+	model = People.spawn(model_path)
+	model.scale = Vector3.ONE * rng.randf_range(0.86, 0.95)
 	add_child(model)
 	anim = model.get_node_or_null("AnimationPlayer")
 	if anim:
@@ -33,7 +33,7 @@ func setup(model_path: String, path_points: Array, start_index: int, rng: Random
 			if anim.has_animation(a):
 				anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 		anim.play("walk")
-		anim.speed_scale = speed / 2.2
+		anim.speed_scale = speed / 1.4
 		anim.seek(rng.randf() * 1.0, true)
 
 ## Coup de feu ou bagarre à proximité.
@@ -77,7 +77,7 @@ func _process(delta: float) -> void:
 			speed = base_speed
 			if anim:
 				anim.play("walk", 0.3)
-				anim.speed_scale = speed / 2.2
+				anim.speed_scale = speed / 1.4
 	var goal: Vector3 = points[_target]
 	var to := goal - position
 	to.y = 0
@@ -96,4 +96,4 @@ func _revive() -> void:
 	_target = (_target + 1) % points.size()
 	if anim:
 		anim.play("walk")
-		anim.speed_scale = speed / 2.2
+		anim.speed_scale = speed / 1.4

@@ -6,8 +6,8 @@ signal fired(at: Vector3)          # un coup de feu (fait fuir les piétons)
 signal died
 signal hurt(amount: float)
 
-const MODEL_PATH := "res://assets/mini-characters/character-male-a.glb"
-const MODEL_SCALE := 2.6
+const MODEL_PATH := "res://assets/people/man_beach.glb"
+const MODEL_SCALE := 0.92
 const WEAPONS := ["fists", "pistol"]
 
 @export var walk_speed := 2.4
@@ -21,8 +21,6 @@ var controls_enabled := true
 var model: Node3D
 var anim: AnimationPlayer
 var gun: Node3D
-var _skel: Skeleton3D
-var _hand_bone := -1
 ## pistolet dans la main droite (repère de l'os du bras), canon vers l'avant
 var health := 100.0
 var max_health := 100.0
@@ -46,7 +44,7 @@ func _ready() -> void:
 	cs.shape = cap
 	cs.position.y = 0.875
 	add_child(cs)
-	model = (load(MODEL_PATH) as PackedScene).instantiate()
+	model = People.spawn(MODEL_PATH)
 	model.scale = Vector3.ONE * MODEL_SCALE
 	add_child(model)
 	anim = model.get_node_or_null("AnimationPlayer")
@@ -60,18 +58,9 @@ func _ready() -> void:
 	floor_max_angle = deg_to_rad(50)
 
 func _attach_gun() -> void:
-	var skel := _find_skeleton(model)
-	if skel == null:
-		return
-	_skel = skel
-	_hand_bone = skel.find_bone("arm-right")
-	gun = (load("res://assets/weapons/pistol.glb") as PackedScene).instantiate()
-	# posé dans l'espace du modèle, au bout de la main droite tendue (pose « holding-right »)
-	gun.scale = Vector3.ONE * 0.26
-	gun.rotation = Vector3(0, PI, 0)
-	gun.position = Vector3(-0.10, 0.29, 0.33)
-	model.add_child(gun)
-	gun.visible = false
+	gun = People.attach_gun(model)
+	if gun:
+		gun.visible = false
 
 func _find_skeleton(n: Node) -> Skeleton3D:
 	if n is Skeleton3D:
