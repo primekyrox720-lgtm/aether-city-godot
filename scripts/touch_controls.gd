@@ -16,6 +16,8 @@ var buttons := [
 	{"action": "jump", "label": "Sauter", "alt": "Frein", "offset": Vector2(-110, -120), "r": 58.0},
 	{"action": "interact", "label": "Monter", "alt": "Sortir", "offset": Vector2(-250, -80), "r": 46.0},
 	{"action": "sprint", "label": "Courir", "alt": "", "offset": Vector2(-120, -270), "r": 42.0},
+	{"action": "attack", "label": "Frapper", "alt": "", "offset": Vector2(-265, -215), "r": 54.0},
+	{"action": "switch_weapon", "label": "Arme", "alt": "", "offset": Vector2(-390, -95), "r": 38.0},
 ]
 var driving := false
 
@@ -109,6 +111,12 @@ func _draw() -> void:
 		var fs := 20
 		var w := font.get_string_size(label, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		draw_string(font, c + Vector2(-w * 0.5, fs * 0.35), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+
+func set_label(action: String, text: String) -> void:
+	for b in buttons:
+		if b["action"] == action and b["label"] != text:
+			b["label"] = text
+			queue_redraw()
 
 func set_driving(v: bool) -> void:
 	driving = v
